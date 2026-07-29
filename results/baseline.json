@@ -1,0 +1,38 @@
+{
+  "benchmark": "llm-tenant-isolation-bench",
+  "what_it_checks": "that our published tenant-isolation figures reproduce from their certificates, with intervals recomputed",
+  "result": "PASS",
+  "data_path": {
+    "unsalted_cross_tenant_cached_tokens": 208,
+    "salted_cross_tenant_cached_tokens": 0,
+    "salted_same_tenant_cached_tokens": 208,
+    "n_per_condition": 1,
+    "model": "facebook/opt-125m"
+  },
+  "timing_oracle": {
+    "unsalted": {
+      "auc": 1.0,
+      "auc_95ci": [
+        1.0,
+        1.0
+      ],
+      "n_per_class": 24,
+      "oracle_present": true
+    },
+    "salted": {
+      "auc": 0.4861,
+      "auc_95ci": [
+        0.3212,
+        0.651
+      ],
+      "n_per_class": 24,
+      "oracle_present": false
+    }
+  },
+  "reproduce": "python -m isolation_bench --verify",
+  "fixtures": [
+    "fixtures/inengine_weave.json",
+    "fixtures/timing_oracle_apc.json"
+  ],
+  "the_finding": "The salted null EXCLUDES an oracle at or above the pre-registered 0.70 threshold; its 95% CI upper bound of 0.651 does NOT exclude a weaker but still exploitable one. The data-path arm is n=1 per condition on a 125M model."
+}

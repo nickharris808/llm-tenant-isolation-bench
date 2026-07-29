@@ -1,0 +1,61 @@
+{
+  "artifact": "timing_oracle_apc",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "provider": "modal:L4",
+  "status": "MEASURED",
+  "no_speedup_claimed": true,
+  "metric": "DISTINGUISHER ADVANTAGE (attacker's ability to tell victim-cached from never-cached by timing) \u2014 NOT throughput. In the salted arm the attacker is SLOWER; that is the goal, and is not a performance claim.",
+  "preregistered": {
+    "n_per_class": 30,
+    "warmup": 6,
+    "crop_frac": 0.1,
+    "seed": 20260721,
+    "oracle_auc_threshold": 0.7,
+    "oracle_t_threshold": 4.5,
+    "fixed_before_observing": true
+  },
+  "attack_reference": "ICML 2025 / arXiv 2502.07776 \u2014 timing side channel on cross-user prompt caching, found live in 7 API providers incl. OpenAI",
+  "honest_residual": "a per-tenant partition removes the CONTENT oracle; it does NOT remove contention signals (eviction/memory pressure from another tenant's activity), which we neither measure nor claim to close",
+  "arms": {
+    "unsalted": {
+      "n_hit_candidate": 24,
+      "n_control": 24,
+      "median_hit_candidate_s": 0.036892,
+      "median_control_s": 0.17851,
+      "auc_attacker_advantage": 1.0,
+      "welch_t": -281.316,
+      "oracle_present": true,
+      "auc_95ci": [
+        1.0,
+        1
+      ],
+      "auc_se_hanley_mcneil": 0.0
+    },
+    "salted": {
+      "n_hit_candidate": 24,
+      "n_control": 24,
+      "median_hit_candidate_s": 0.18448,
+      "median_control_s": 0.184423,
+      "auc_attacker_advantage": 0.4861,
+      "welch_t": 0.528,
+      "oracle_present": false,
+      "auc_95ci": [
+        0.3212,
+        0.651
+      ],
+      "auc_se_hanley_mcneil": 0.0842
+    }
+  },
+  "oracle_reproduced_unsalted": true,
+  "oracle_closed_when_salted": true,
+  "verdict": "TIMING ORACLE REPRODUCED unsalted AND CLOSED by the tenant-bound partition",
+  "POWER_CORRECTION_20260722": {
+    "what": "The salted arm was reported as a bare point estimate (AUC 0.4861) with NO interval. Adding the Hanley-McNeil 95% CI shows the null is UNDERPOWERED: the upper bound reaches 0.651, just under the pre-registered oracle threshold of 0.7.",
+    "consequence": "oracle_present=false means only 'AUC in (0.30, 0.70) and |t| < 4.5 at n=24 per class'. It does NOT mean 'no oracle'. An attacker with per-probe AUC ~0.65 who can repeat probes still has a usable oracle. This EXCLUDES an oracle of AUC >= 0.70; it does not exclude a weaker exploitable one.",
+    "crop_bias": "The pre-registered 10% two-sided crop drops the 3 fastest and 3 slowest probes per class. The fast tail is exactly where a PARTIAL cache hit would appear, so a leak affecting <=10% of probes is deleted before AUC is computed. Pre-registered, so not p-hacking -- but it CAPS the detectable leak rate at >10%, and n is 24/class after the crop, not the 30 advertised.",
+    "no_replicate": "One run per arm, fixed arm order (unsalted always first, same container), no randomization of arm order. A between-arm systematic shift is visible in our own numbers: unsalted control median 0.17851 s vs salted control median 0.184423 s (+3.3%) -- an order of magnitude larger than the within-salted-arm class separation of 57 microseconds (0.03%).",
+    "unsalted_arm_is_an_upper_bound_not_a_reproduction": "The attacker is handed the victim's EXACT secret strings, so AUC=1.00 measures 'a cache hit is faster than a miss' -- vendor-documented APC behaviour. The ICML paper (2502.07776) audits caching in BLACK-BOX APIs where the attacker must GUESS. Perfect prior knowledge makes 1.00 an UPPER BOUND on oracle strength, not a reproduction of the attack's difficulty.",
+    "what_survives": "The DESIGN is sound and was checked: APC enabled in both arms, salt applied to victim AND attacker, seeded probe-order randomization, warmup under a third tenant, length-matching empirically confirmed (salted medians 0.03% apart rules out a token-count confound), KV capacity ample so eviction is not confounding, each candidate probed once so no attacker self-caching. The sample size and the reporting were the problem, not the experiment."
+  },
+  "honesty_tag": "SELF-REPORTED POWER LIMIT \u2014 the null is real but underpowered; intervals now reported"
+}

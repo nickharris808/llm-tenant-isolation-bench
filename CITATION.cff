@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: "llm-tenant-isolation-bench: recompute our isolation figures"
+abstract: >-
+  recompute our isolation figures
+authors:
+  - family-names: Harris
+    given-names: Nick
+repository-code: "https://github.com/nickharris808/llm-tenant-isolation-bench"
+url: "https://github.com/nickharris808/llm-tenant-isolation-bench"
+license: Apache-2.0
+type: software
+keywords:
+  - verification
+  - abstention
+  - reproducibility
