@@ -9,9 +9,13 @@
 Recomputes every figure in our published cross-tenant isolation result from the certificates that
 produced it — including the confidence interval that shows **our own null is underpowered**.
 
+**Not yet on PyPI.** The command below is the one that works today. It installs from this repository, pinned to a tag.
+
 ```bash
-pip install llm-tenant-isolation-bench
+pip install "git+https://github.com/nickharris808/llm-tenant-isolation-bench@v0.1.0"
 ```
+
+`pip install llm-tenant-isolation-bench` is the intended command once the name is published. **It 404s today**, which is why it is not the first step above. The tag is pinned rather than `@main` so a reader installs the exact code this README documents.
 
 ## Why this exists
 
@@ -39,9 +43,13 @@ licensed implementation and at no number this tool verifies. The fixture says so
 
 ## Install
 
+**Not yet on PyPI.** The command below is the one that works today. It installs from this repository, pinned to a tag.
+
 ```bash
-pip install llm-tenant-isolation-bench     # zero dependencies; certificates bundled
+pip install "git+https://github.com/nickharris808/llm-tenant-isolation-bench@v0.1.0"
 ```
+
+`pip install llm-tenant-isolation-bench` is the intended command once the name is published. **It 404s today**, which is why it is not the first step above. The tag is pinned rather than `@main` so a reader installs the exact code this README documents.
 
 ## 30-second quickstart
 
