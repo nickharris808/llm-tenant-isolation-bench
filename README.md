@@ -23,7 +23,7 @@ result, and only the interval tells them apart.
 pip install "git+https://github.com/nickharris808/llm-tenant-isolation-bench@v0.1.0"
 ```
 
-`pip install llm-tenant-isolation-bench` is the intended command once the name is published. **It 404s today**, which is why it is not the first step above. The tag is pinned rather than `@main` so a reader installs the exact code this README documents.
+**Do not run `pip install llm-tenant-isolation-bench`:** this project has not published that name on PyPI. Use the GitHub line above. The tag is pinned rather than `@main` so a reader installs the exact code this README documents.
 
 ## Why this exists
 
@@ -60,7 +60,7 @@ licensed implementation and at no number this tool verifies. The fixture says so
 pip install "git+https://github.com/nickharris808/llm-tenant-isolation-bench@v0.1.0"
 ```
 
-`pip install llm-tenant-isolation-bench` is the intended command once the name is published. **It 404s today**, which is why it is not the first step above. The tag is pinned rather than `@main` so a reader installs the exact code this README documents.
+**Do not run `pip install llm-tenant-isolation-bench`:** this project has not published that name on PyPI. Use the GitHub line above. The tag is pinned rather than `@main` so a reader installs the exact code this README documents.
 
 ## 30-second quickstart
 
